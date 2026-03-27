@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>ZIRA</title>
+
+<style>
+    body {
+        margin: 0;
+        background: black;
+        overflow: hidden;
+        font-family: "Courier New", monospace;
+        color: #00ccff;
+    }
+
+    canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .terminal {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        font-size: 24px;
+        white-space: pre-line;
+        opacity: 0;
+        animation: fadeIn 2s forwards;
+        text-shadow: 
+            0 0 5px #00ccff,
+            0 0 15px #00ccff,
+            0 0 30px #00ccff,
+            0 0 60px #00ccff;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="terminal" id="terminal"></div>
+
+<script>
+/* MATRIX BIRU */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for (let x = 0; x < columns; x++) {
+    drops[x] = 1;
+}
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ccff";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+        drops[i]++;
+    }
+}
+
+setInterval(drawMatrix, 33);
+
+/* TEXT ROMANTIC HACKER */
+const text = "HAI ZIRA CANTIK CINTAKU SAYANGKU DUNIAKU BELAHAN JIWA 💙";
+let index = 0;
+
+function ketik() {
+    if (index < text.length) {
+        document.getElementById("terminal").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(ketik, 60);
+    }
+}
+
+setTimeout(ketik, 1500);
+</script>
+
+</body>
+</html>
